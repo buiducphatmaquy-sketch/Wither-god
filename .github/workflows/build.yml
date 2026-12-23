@@ -22,3 +22,13 @@ jobs:
         with:
           name: mod-jar
           path: build/libs/*.jar
+- name: Get and unpack source zip
+        run: |
+          ls -la
+          ZIP_PATH=$(find . -maxdepth 3 -iname "*.zip" | head -n 1)
+          if [ -z "$ZIP_PATH" ]; then
+            curl -fL "https://github.com/buiducphatmaquy-sketch/Wither-god/releases/download/v1.0-source/DarkGod-Forge-1.20.1-source.zip" -o source.zip
+            ZIP_PATH="source.zip"
+          fi
+          unzip -o "$ZIP_PATH"
+          ls -la
